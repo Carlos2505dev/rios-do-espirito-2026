@@ -18,7 +18,7 @@
 
 A Conferência Rios do Espírito (CRE'26) aconteceu entre os dias 18 e 20 de junho de 2026, no Verbo da Vida Cabula, em Salvador/BA. Este site foi construído para os **participantes** do evento: um portal pós-conferência onde tudo o que foi vivido continua acessível: ministrações, fotos, playlists e memórias.
 
-O acesso é **pessoal e intransferível**: o link da página é compartilhado apenas com quem esteve conosco, e os conteúdos disponibilizados aqui (em especial os vídeos das ministrações) são de uso exclusivo dos participantes. Por isso, o site pede que os links **não sejam repassados**: o que você pode e deve compartilhar são as suas fotos, com a hashtag **#CRE2026**.
+O link é compartilhado com quem esteve conosco, e os conteúdos disponibilizados aqui (em especial os vídeos das ministrações) são destinados aos participantes. O site pede que os links **não sejam repassados**: o que você pode e deve compartilhar são as suas fotos, com a hashtag **#CRE2026**. Essa exclusividade é uma orientação de uso, não uma restrição técnica de acesso.
 
 Construído com React, TypeScript e Tailwind CSS, o portal combina animações imersivas (GSAP + Framer Motion), carregamento sob demanda das seções e dois formulários integrados (avaliação da conferência e envio de testemunhos), tudo otimizado para performance e para a experiência móvel, já que a maior parte do público acessa pelo celular.
 
@@ -135,7 +135,7 @@ Deixe sua **avaliação** em `/feedback` e envie seu **testemunho** em `/testemu
 A partir daí:
 
 ```text
-Acessar o portal (link pessoal)
+Acessar o portal (link compartilhado com participantes)
     ↓
 Reviver fotos e ministrações
     ↓
@@ -236,6 +236,14 @@ Tipagem rigorosa é essencial aqui: os dados das ministrações, álbuns de foto
 Design system utilitário que mantém o CSS do bundle mínimo, com tokens de cor e fontes centralizados em `src/index.css`.
 
 </details>
+
+## Limitações técnicas e escopo atual
+
+- **Aplicação estática, sem backend próprio:** o portal é uma SPA publicada na Vercel. Não há API, banco de dados, CMS ou painel administrativo; conteúdo, rotas e links de mídia são mantidos no código e sua atualização exige uma nova publicação.
+- **Acesso não autenticado:** não há login, validação de participantes ou controle de acesso por usuário. Qualquer pessoa com o endereço pode abrir o portal; portanto, o link não deve ser tratado como mecanismo de proteção de conteúdo. O acesso às fotos e aos vídeos externos também depende das permissões configuradas no Google Drive e no YouTube.
+- **Formulários dependem do EmailJS:** os envios são feitos diretamente do navegador, usando IDs de serviço/template e uma chave pública expostos no bundle — esses valores não são segredos. A aplicação valida os campos no cliente, mas não possui backend próprio para validação de confiança, armazenamento, autenticação ou limitação de envios; disponibilidade e limites dependem do EmailJS e de sua configuração.
+- **Serviços externos:** envio de formulários, álbuns, vídeos e playlists dependem, respectivamente, do EmailJS, Google Drive, YouTube, Spotify e de suas configurações e disponibilidade.
+- **Sem testes automatizados configurados:** há scripts de lint, verificação de tipos e build, mas ainda não há scripts de testes unitários ou E2E.
 
 ## 🗂️ Estrutura do Projeto
 
@@ -441,7 +449,7 @@ Explique o problema.
 
 O portal contém conteúdo exclusivo para participantes, e por isso segue boas práticas de segurança:
 
-* O link de acesso é **pessoal e intransferível**
+* O link é destinado aos participantes, mas não há controle técnico de acesso; não o divulgue publicamente
 * Não publique vulnerabilidades de segurança em Issues públicas: envie um relatório para:
 
 **[carlosbezerrajr2007@gmail.com](mailto:carlosbezerrajr2007@gmail.com)**
@@ -451,7 +459,7 @@ O portal contém conteúdo exclusivo para participantes, e por isso segue boas p
 <details>
 <summary><strong>Quem pode acessar o site?</strong></summary>
 
-Apenas participantes da Conferência Rios do Espírito 2026 que receberam o link pessoal de acesso.
+O portal foi criado para os participantes da Conferência Rios do Espírito 2026. Tecnicamente, não há autenticação: qualquer pessoa com o endereço pode acessá-lo.
 
 </details>
 
